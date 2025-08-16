@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital</title>
+</head>
+<body>
+    <h1>Hospital</h1>
+    <a href="{{ url_for('listar_medicos') }}">Médicos</a> |
+    <a href="{{ url_for('listar_pacientes') }}">Pacientes</a>
+    <hr>
+    {% block conteudo %}{% endblock %}
+</body>
+</html>

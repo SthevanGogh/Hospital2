@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<form method="post">
+    Nome: <input type="text" name="nome" value="{{ paciente['nome'] if paciente else '' }}"><br>
+    Idade: <input type="number" name="idade" value="{{ paciente['idade'] if paciente else '' }}"><br>
+    Sexo: 
+    <select name="sexo">
+        <option value="M" {% if paciente and paciente['sexo']=='M' %}selected{% endif %}>Masculino</option>
+        <option value="F" {% if paciente and paciente['sexo']=='F' %}selected{% endif %}>Feminino</option>
+    </select><br>
+    Médico Responsável:
+    <select name="medico_id">
+        <option value="">Nenhum</option>
+        {% for m in medicos %}
+        <option value="{{ m['id'] }}" 
+            {% if paciente and paciente['medico_id']==m['id'] %}selected{% endif %}>
+            {{ m['nome'] }}
+        </option>
+        {% endfor %}
+    </select><br>
+    <button type="submit">Salvar</button>
+</form>
+{% endblock %}

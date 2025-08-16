@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h2>Médicos</h2>
+<a href="{{ url_for('novo_medico') }}">Novo Médico</a>
+<ul>
+    {% for m in medicos %}
+    <li>{{ m['nome'] }} - {{ m['especialidade'] }}
+        <a href="{{ url_for('editar_medico', id=m['id']) }}">Editar</a>
+        <a href="{{ url_for('excluir_medico', id=m['id']) }}">Excluir</a>
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}

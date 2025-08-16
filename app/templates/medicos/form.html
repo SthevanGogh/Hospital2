@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<form method="post">
+    Nome: <input type="text" name="nome" value="{{ medico['nome'] if medico else '' }}"><br>
+    Especialidade: <input type="text" name="especialidade" value="{{ medico['especialidade'] if medico else '' }}"><br>
+    CRM: <input type="text" name="crm" value="{{ medico['crm'] if medico else '' }}"><br>
+    <button type="submit">Salvar</button>
+</form>
+{% endblock %}
